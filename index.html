@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>VELORA — Premium Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./responsive.css">
+</head>
+<body>
+  <div class="announcement">VELORA — yangi mavsum kolleksiyasi. <a href="#shop">Kashf eting</a></div>
+
+  <header class="header">
+    <a class="logo" href="#">VELORA<span>.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#shop">Kolleksiya</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Qidirish">⌕</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Mavzuni almashtirish">◐</button>
+      <button class="icon-btn" id="profileBtn" aria-label="Profil">♙</button>
+      <button class="icon-btn cart-trigger" id="cartBtn" aria-label="Savat">▱ <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+    </div>
+  </header>
+
+  <section class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Mahsulot nomini qidiring...">
+    <button id="searchClose" class="close-btn">✕</button>
+  </section>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">2026 / YANGI MAVSUM</span>
+        <h1>Uslubingiz —<br><em>sizning imzoingiz.</em></h1>
+        <p>Har bir detalda nafislik. Har bir tanlovda o‘ziga xoslik. VELORA bilan uslubingizni yangilang.</p>
+        <a class="primary-btn" href="#shop">Kolleksiyani ko‘rish <span>↗</span></a>
+        <div class="hero-note"><strong>01</strong><span>Yangi kolleksiya / 2026</span></div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt="VELORA yangi mavsum moda kolleksiyasi">
+        <div class="hero-stamp">TIMELESS<br>STYLE</div>
+      </div>
+    </section>
+
+    <section class="categories section-wrap">
+      <div class="section-heading">
+        <div><span class="eyebrow">TANLANG</span><h2>Kategoriyalar</h2></div>
+        <p>Har qanday vaziyat uchun mukammal tanlov.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Erkaklar">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="Erkaklar modasi">
+          <span>Erkaklar <b>↗</b></span>
+        </button>
+        <button class="category-card" data-category="Ayollar">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Ayollar modasi">
+          <span>Ayollar <b>↗</b></span>
+        </button>
+        <button class="category-card" data-category="Oyoq kiyim">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Oyoq kiyimlar">
+          <span>Oyoq kiyim <b>↗</b></span>
+        </button>
+        <button class="category-card" data-category="Aksessuarlar">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Moda aksessuarlari">
+          <span>Aksessuarlar <b>↗</b></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="shop section-wrap" id="shop">
+      <div class="section-heading">
+        <div><span class="eyebrow">VELORA TANLOVI</span><h2>Asosiy kolleksiya</h2></div>
+        <span class="product-total" id="productTotal">Mahsulotlar</span>
+      </div>
+      <div class="shop-tools">
+        <div class="filter-list" id="filterList">
+          <button class="filter-btn active" data-filter="Barchasi">Barchasi</button>
+          <button class="filter-btn" data-filter="Erkaklar">Erkaklar</button>
+          <button class="filter-btn" data-filter="Ayollar">Ayollar</button>
+          <button class="filter-btn" data-filter="Oyoq kiyim">Oyoq kiyim</button>
+          <button class="filter-btn" data-filter="Aksessuarlar">Aksessuarlar</button>
+        </div>
+        <select id="sortSelect" aria-label="Saralash">
+          <option value="default">Saralash</option>
+          <option value="low">Narx: arzonidan</option>
+          <option value="high">Narx: qimmatidan</option>
+          <option value="name">Nomi bo‘yicha</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Bu so‘rov bo‘yicha mahsulot topilmadi.</p>
+    </section>
+
+    <section class="editorial section-wrap" id="about">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Nafis kiyimlar kolleksiyasi">
+      </div>
+      <div class="editorial-copy">
+        <span class="eyebrow">VELORA FALSAFASI</span>
+        <h2>Moda o‘tadi.<br><em>Uslub qoladi.</em></h2>
+        <p>Bizning maqsadimiz — kundalik hayotingizga nafislik, qulaylik va o‘ziga xoslik olib kiradigan tanlangan mahsulotlarni taqdim etish.</p>
+        <a href="#shop" class="text-link">Kolleksiyani kashf eting ↗</a>
+      </div>
+    </section>
+
+    <section class="newsletter section-wrap">
+      <span class="eyebrow">VELORA CLUB</span>
+      <h2>Yangiliklardan xabardor bo‘ling.</h2>
+      <p>Yangi kolleksiyalar va maxsus takliflar haqida birinchilardan bo‘lib bilib oling.</p>
+      <form id="newsletterForm">
+        <input type="email" placeholder="Elektron pochtangiz" required>
+        <button class="primary-btn" type="submit">Obuna bo‘lish ↗</button>
+      </form>
+      <small id="newsletterMessage"></small>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <div><a class="logo footer-logo" href="#">VELORA<span>.</span></a><p>Uslubingizni his qiling.</p></div>
+      <div><h4>Bo‘limlar</h4><a href="#home">Bosh sahifa</a><a href="#shop">Kolleksiya</a><a href="#about">Biz haqimizda</a></div>
+      <div><h4>Aloqa</h4><a href="tel:+998916100000">+998 91 610 00 00</a><a href="mailto:hello@velora.uz">hello@velora.uz</a><span>Toshkent, O‘zbekiston</span></div>
+      <div><h4>Ijtimoiy tarmoqlar</h4><a href="#contact">Instagram ↗</a><a href="#contact">Telegram ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 VELORA. Barcha huquqlar himoyalangan.</span><span>Designed with elegance.</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="side-panel" id="cartPanel">
+    <div class="panel-head"><h3>Savatingiz</h3><button class="close-btn" data-close>✕</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div><span>Jami:</span><strong id="cartTotal">0 so‘m</strong></div><button class="primary-btn" id="checkoutBtn">Buyurtma berish ↗</button></div>
+  </aside>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-card">
+      <button class="close-btn modal-close" data-close>✕</button>
+      <span class="eyebrow">VELORA ACCOUNT</span><h3>Profilga kirish</h3>
+      <form id="loginForm">
+        <label>Ismingiz<input type="text" placeholder="Ismingiz" required></label>
+        <label>Telefon raqamingiz<input type="tel" placeholder="+998 90 123 45 67" required></label>
+        <button class="primary-btn" type="submit">Davom etish ↗</button>
+      </form>
+      <p id="loginMessage"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
